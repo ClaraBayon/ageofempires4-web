@@ -1,0 +1,94 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Footer from "../components/Footer.astro";
+import civilizations from "../data/civilizations.json";
+
+const title = "civilizations"
+---
+
+<Layout>
+  <Header />
+  <Hero title="Civilizations"></Hero>
+ 
+  <section class="cards">
+    <h2 class="cards__h2">
+      Included with Age of Empires IV Anniversary Edition
+    </h2>
+    <div class="cards__container">
+      {civilizations.map((item) => (
+          <a href={`/civilizations/${item.name}`}>
+            <div class="card">
+              <div class="card__img">
+                <img src={item["civilization-image"]} alt={item.name} />
+              </div>
+              <div class="card__footer">
+                <img
+                  class="card__flag"
+                  src={item["flag-image"]}
+                  alt={item.name}
+                />
+                <p class="card__p">{item.name}</p>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .cards {
+    max-width: 1580px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .cards__h2 {
+    font-size: 2rem;
+    font-family: var(--font-primary);
+    padding-bottom: 2rem;
+  }
+
+  .cards__container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    width: 250px;
+    border: 2px solid transparent;
+  }
+
+  .card:hover {
+    border: 2px solid var(--color-golden-light);
+  }
+  .card__img img {
+    max-width: 100%;
+    object-fit: cover;
+  }
+
+  .card__footer {
+    background:
+      linear-gradient(180deg, rgba(0, 62, 100, 1) 0%, rgba(0, 29, 52, 1) 100%),
+      url(./img/fondo_subnav.webp);
+    background-blend-mode: overlay;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 10px;
+  }
+
+  .card__flag {
+    width: 2rem;
+  }
+
+  .cards__container a {
+    text-decoration: none;
+    color: var(--color-golden-light);
+  }
+</style>
